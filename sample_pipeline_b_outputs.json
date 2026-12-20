@@ -1,0 +1,20 @@
+[
+  {
+    "context": "The Virupaksha Temple in Hampi was built in the 7th century and expanded during the Vijayanagara Empire under King Deva Raya II.",
+    "question": "Under which ruler was the Virupaksha Temple expanded?",
+    "generated_answer": "King Deva Raya II.",
+    "is_unanswerable": false
+  },
+  {
+    "context": "The Virupaksha Temple in Hampi was built in the 7th century and expanded during the Vijayanagara Empire under King Deva Raya II.",
+    "question": "What was the exact construction budget of the temple?",
+    "generated_answer": "Unanswerable",
+    "is_unanswerable": true
+  },
+  {
+    "context": "The Virupaksha Temple in Hampi was built in the 7th century and expanded during the Vijayanagara Empire under King Deva Raya II.",
+    "question": "When was the temple originally built?",
+    "generated_answer": "Well, based on historical records and the passage provided, it is very interesting to note that the temple was built in the 7th century.",
+    "is_unanswerable": false
+  }
+]
