@@ -8,7 +8,7 @@ import os
 from datasets import load_dataset
 
 
-def load_coqa_records(split: str = "validation", max_stories: int = 15, history_window: int = 2) -> list:
+def load_coqa_records(split: str = "validation", max_stories: int = 30, history_window: int = 2) -> list:
     """
     Loads stanfordnlp/coqa and flattens story conversations into turn-level records.
     In stanfordnlp/coqa, unanswerable questions have input_text == 'unknown' (case-insensitive)
@@ -63,7 +63,7 @@ def load_coqa_records(split: str = "validation", max_stories: int = 15, history_
 
 if __name__ == "__main__":
     os.makedirs("data", exist_ok=True)
-    recs = load_coqa_records(split="validation", max_stories=15, history_window=2)
+    recs = load_coqa_records(split="validation", max_stories=30, history_window=2)
     with open("data/coqa_eval_turns.json", "w", encoding="utf-8") as f:
         json.dump(recs, f, indent=2)
     unans_count = sum(1 for r in recs if r["is_unanswerable"])

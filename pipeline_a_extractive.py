@@ -1,7 +1,8 @@
 """
 Pipeline A: Extractive QA System (Member 1: Bhuvesh)
 Uses an Encoder-based Transformer (deepset/roberta-base-squad2) to produce:
-1. Ranked Top-K candidate spans (K=1..10) with calibrated confidence scores.
+1. Ranked Top-K candidate spans (K=1..10) with confidence scores (softmax over the Top-K span logits + the null logit;
+   these are relative scores, NOT calibrated probabilities - see the ECE analysis in part_a_metrics.py).
 2. Explicit 'no_answer_flag' when the null/no-answer score exceeds the threshold.
 """
 import json
@@ -96,7 +97,8 @@ class ExtractiveQAPipeline:
 
         deduped = list(best_by_text.values())[:top_k]
 
-        # Softmax over Top-K spans + null score for calibrated probabilities
+        # Softmax over Top-K spans + null score. Probability mass is shared between overlapping spans,
+        # so these are relative confidences, not calibrated probabilities.
         all_logits = np.array([x[0] for x in deduped] + [null_score], dtype=np.float64)
         all_logits -= np.max(all_logits)
         probs = np.exp(all_logits) / np.sum(np.exp(all_logits))
