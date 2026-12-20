@@ -27,13 +27,12 @@
 * **Part A (Extractive QA & Rank-Aware Metrics):** Open and execute all cells in `Part_A_Extractive_QA.ipynb` (or run `python coqa_loader.py && python pipeline_a_extractive.py && python part_a_metrics.py`).
 * **Part B (RAG QA & LLM-as-a-Judge):** Open and execute all cells in `Part_B_Generative_RAG_Eval.ipynb` (or run `python pipeline_b_rag.py && python part_b_judge_eval.py`).
 
-### 3. Final `<GroupNumber>.zip` Packaging (Single-Member Submission)
-1. Fill in `<BHUVESH_ID>`, `<BIKASH_ID>`, and `<SANAM_ID>` in `README.md`, `Part_A_Extractive_QA.ipynb`, and `Part_B_Generative_RAG_Eval.ipynb`.
-2. Save screenshots in `screenshots/`:
+### 3. Final `Group-96.zip` Packaging (Single-Member Submission)
+1. Save screenshots in `screenshots/`:
    * BITS CSIS Virtual Labs usage screenshot
    * Test case screenshots showing inputs, outputs, and `"Unanswerable"` handling
    * Any BITS Prayogshala issue screenshot (if an alternate platform was used)
-3. Package everything into `<GroupNumber>.zip`:
+2. Package everything into `<GroupNumber>.zip`:
    ```bash
    python package_submission.py --group <GroupNumber>
    ```
